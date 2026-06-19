@@ -1,0 +1,22 @@
+{
+  "name": "sr3-foundryvtt",
+  "version": "0.1.0",
+  "description": "Shadowrun 3rd Edition game system for Foundry Virtual Tabletop (v14).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bunx sass scss/sr3.scss styles/sr3.css --no-source-map --style=expanded",
+    "watch": "bunx sass --watch scss/sr3.scss:styles/sr3.css",
+    "format": "bunx prettier --write .",
+    "lint": "bunx eslint .",
+    "link": "bun run tools/link-system.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^9.18.0",
+    "prettier": "^3.4.2",
+    "sass": "^1.83.0"
+  },
+  "keywords": ["foundryvtt", "foundry-vtt", "game-system", "shadowrun"],
+  "author": "gwalker <gwalker@coinlion.com>",
+  "license": "MIT"
+}

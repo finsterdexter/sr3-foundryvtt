@@ -1,0 +1,70 @@
+<header class="sheet-header">
+  <img class="item-img" src="{{item.img}}" data-edit="img" alt="{{item.name}}" />
+  <div class="header-fields">
+    <input type="text" class="item-name-input" name="name" value="{{item.name}}" placeholder="Name" />
+    <span class="type-badge">{{localize (concat "TYPES.Item." item.type)}}</span>
+  </div>
+</header>
+
+<section class="item-properties">
+  {{#if (eq item.type "skill")}}
+    <label>{{localize "SR3.Item.rating"}}
+      <input type="number" name="system.rating" value="{{system.rating}}" />
+    </label>
+    <label>{{localize "SR3.Item.linkedAttribute"}}
+      <select name="system.linkedAttribute">
+        {{#each config.attributes as |label key|}}
+          <option value="{{key}}" {{#if (eq ../system.linkedAttribute key)}}selected{{/if}}>{{localize label}}</option>
+        {{/each}}
+      </select>
+    </label>
+    <label>Specialization
+      <input type="text" name="system.specialization" value="{{system.specialization}}" />
+    </label>
+  {{/if}}
+
+  {{#if (eq item.type "weapon")}}
+    <label>{{localize "SR3.Item.damageCode"}}
+      <input type="text" name="system.damage" value="{{system.damage}}" />
+    </label>
+    <label>Reach
+      <input type="number" name="system.reach" value="{{system.reach}}" />
+    </label>
+    <label>Mode
+      <input type="text" name="system.mode" value="{{system.mode}}" />
+    </label>
+  {{/if}}
+
+  {{#if (eq item.type "gear")}}
+    <label>{{localize "SR3.Item.quantity"}}
+      <input type="number" name="system.quantity" value="{{system.quantity}}" />
+    </label>
+    <label>{{localize "SR3.Item.rating"}}
+      <input type="number" name="system.rating" value="{{system.rating}}" />
+    </label>
+    <label>Cost (¥)
+      <input type="number" name="system.cost" value="{{system.cost}}" />
+    </label>
+  {{/if}}
+
+  {{#if (eq item.type "spell")}}
+    <label>{{localize "SR3.Item.force"}}
+      <input type="number" name="system.force" value="{{system.force}}" />
+    </label>
+    <label>{{localize "SR3.Item.drainCode"}}
+      <input type="text" name="system.drain" value="{{system.drain}}" />
+    </label>
+    <label>Type
+      <select name="system.type">
+        <option value="M" {{#if (eq system.type "M")}}selected{{/if}}>Mana</option>
+        <option value="P" {{#if (eq system.type "P")}}selected{{/if}}>Physical</option>
+      </select>
+    </label>
+  {{/if}}
+</section>
+
+<section class="item-description">
+  <h2>{{localize "SR3.Item.description"}}</h2>
+  <prose-mirror name="system.description" value="{{system.description}}"
+    {{#unless editable}}disabled{{/unless}}>{{{enrichedDescription}}}</prose-mirror>
+</section>

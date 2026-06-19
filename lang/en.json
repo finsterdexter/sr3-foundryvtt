@@ -1,0 +1,68 @@
+{
+  "SR3.System.Name": "Shadowrun 3rd Edition",
+
+  "TYPES.Actor.character": "Character",
+  "TYPES.Actor.npc": "NPC",
+  "TYPES.Actor.spirit": "Spirit",
+
+  "TYPES.Item.skill": "Skill",
+  "TYPES.Item.weapon": "Weapon",
+  "TYPES.Item.gear": "Gear",
+  "TYPES.Item.spell": "Spell",
+
+  "SR3.Attr.body": "Body",
+  "SR3.Attr.quickness": "Quickness",
+  "SR3.Attr.strength": "Strength",
+  "SR3.Attr.charisma": "Charisma",
+  "SR3.Attr.intelligence": "Intelligence",
+  "SR3.Attr.willpower": "Willpower",
+  "SR3.Attr.bodyAbbr": "BOD",
+  "SR3.Attr.quicknessAbbr": "QCK",
+  "SR3.Attr.strengthAbbr": "STR",
+  "SR3.Attr.charismaAbbr": "CHA",
+  "SR3.Attr.intelligenceAbbr": "INT",
+  "SR3.Attr.willpowerAbbr": "WIL",
+
+  "SR3.Derived.reaction": "Reaction",
+  "SR3.Derived.initiative": "Initiative",
+  "SR3.Derived.essence": "Essence",
+  "SR3.Derived.magic": "Magic",
+
+  "SR3.Pool.combat": "Combat Pool",
+
+  "SR3.Condition.physical": "Physical Damage",
+  "SR3.Condition.stun": "Stun Damage",
+  "SR3.Condition.monitor": "Condition Monitor",
+
+  "SR3.Karma.good": "Good Karma",
+  "SR3.Karma.pool": "Karma Pool",
+  "SR3.Karma.total": "Total Karma",
+
+  "SR3.Details.biography": "Biography",
+  "SR3.Details.notes": "Notes",
+  "SR3.Details.metatype": "Metatype",
+
+  "SR3.Item.rating": "Rating",
+  "SR3.Item.quantity": "Quantity",
+  "SR3.Item.linkedAttribute": "Linked Attribute",
+  "SR3.Item.damageCode": "Damage Code",
+  "SR3.Item.targetNumber": "Target Number",
+  "SR3.Item.drainCode": "Drain Code",
+  "SR3.Item.force": "Force",
+  "SR3.Item.description": "Description",
+
+  "SR3.Tab.main": "Main",
+  "SR3.Tab.skills": "Skills",
+  "SR3.Tab.gear": "Gear",
+  "SR3.Tab.magic": "Magic",
+  "SR3.Tab.bio": "Biography",
+
+  "SR3.Action.roll": "Roll",
+  "SR3.Action.rollAttribute": "Roll Attribute",
+  "SR3.Action.createItem": "Create Item",
+  "SR3.Action.editItem": "Edit Item",
+  "SR3.Action.deleteItem": "Delete Item",
+
+  "SR3.Chat.testFlavor": "{name} — {label} Test",
+  "SR3.Notify.notImplemented": "That feature is not implemented yet."
+}

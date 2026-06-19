@@ -1,0 +1,204 @@
+.sr3.sheet .window-content {
+  font-family: var(--font-primary, "Signika", sans-serif);
+  color: #1b1b1f;
+}
+.sr3.sheet h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid #c0392b;
+  margin: 0.75rem 0 0.5rem;
+  padding-bottom: 0.15rem;
+}
+.sr3.sheet section {
+  margin-bottom: 0.75rem;
+}
+.sr3.sheet input,
+.sr3.sheet select {
+  border: 1px solid #d8d8de;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.sr3.sheet {
+  /* Header ----------------------------------------------------------------- */
+}
+.sr3.sheet .sheet-header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+.sr3.sheet .sheet-header .profile-img,
+.sr3.sheet .sheet-header .item-img {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid #d8d8de;
+  border-radius: 4px;
+}
+.sr3.sheet .sheet-header .header-fields {
+  flex: 1;
+}
+.sr3.sheet .sheet-header .charname,
+.sr3.sheet .sheet-header .item-name-input {
+  width: 100%;
+  font-size: 1.4rem;
+  font-weight: 700;
+  border: none;
+  border-bottom: 1px solid #d8d8de;
+  background: transparent;
+}
+.sr3.sheet .sheet-header .header-meta {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.35rem;
+}
+.sr3.sheet .type-badge {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #fff;
+  background: #c0392b;
+  border-radius: 999px;
+}
+.sr3.sheet {
+  /* Attributes ------------------------------------------------------------- */
+}
+.sr3.sheet .attribute-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.sr3.sheet .attribute {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid #d8d8de;
+  border-radius: 4px;
+}
+.sr3.sheet .attribute .attr-name {
+  font-weight: 600;
+}
+.sr3.sheet .attribute .attr-base {
+  width: 3ch;
+  text-align: center;
+}
+.sr3.sheet .attribute .attr-value {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 700;
+  color: #c0392b;
+}
+.sr3.sheet .attribute .roll-attr {
+  flex: 0 0 auto;
+  width: 1.8rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.sr3.sheet .derived {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+  color: #6b6b73;
+}
+.sr3.sheet .derived .inline-num {
+  width: 3ch;
+  text-align: center;
+}
+.sr3.sheet {
+  /* Condition monitor ------------------------------------------------------ */
+}
+.sr3.sheet .condition .track {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+.sr3.sheet .condition .track label {
+  flex: 0 0 9rem;
+  font-weight: 600;
+}
+.sr3.sheet .condition .track input {
+  width: 4ch;
+  text-align: center;
+}
+.sr3.sheet .condition .track .sep {
+  color: #6b6b73;
+}
+.sr3.sheet {
+  /* Items ------------------------------------------------------------------ */
+}
+.sr3.sheet .items-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.sr3.sheet .items-header .item-create-controls button {
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.sr3.sheet .item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sr3.sheet .item-list .item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem;
+  border-bottom: 1px solid #d8d8de;
+}
+.sr3.sheet .item-list .item.empty {
+  color: #6b6b73;
+  font-style: italic;
+  justify-content: center;
+}
+.sr3.sheet .item-list .item .item-img {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.sr3.sheet .item-list .item .item-name {
+  flex: 1;
+  font-weight: 600;
+}
+.sr3.sheet .item-list .item .item-type {
+  color: #6b6b73;
+  font-size: 0.8rem;
+}
+.sr3.sheet .item-list .item .item-controls button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.sr3.sheet {
+  /* Item sheet properties -------------------------------------------------- */
+}
+.sr3.sheet .item-properties {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+.sr3.sheet .item-properties label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  font-weight: 600;
+  gap: 0.15rem;
+}
+.sr3.sheet prose-mirror {
+  display: block;
+  min-height: 6rem;
+  border: 1px solid #d8d8de;
+  border-radius: 4px;
+  padding: 0.25rem;
+}

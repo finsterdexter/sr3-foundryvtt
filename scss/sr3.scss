@@ -1,0 +1,230 @@
+// Shadowrun 3rd Edition — system styles.
+// Compiled to ../styles/sr3.css via `bun run build` (referenced in system.json).
+// Everything is scoped under `.sr3` so we never leak styles into core or other systems.
+
+$accent: #c0392b; // Shadowrun red
+$ink: #1b1b1f;
+$muted: #6b6b73;
+$line: #d8d8de;
+
+.sr3.sheet {
+  .window-content {
+    font-family: var(--font-primary, "Signika", sans-serif);
+    color: $ink;
+  }
+
+  h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 2px solid $accent;
+    margin: 0.75rem 0 0.5rem;
+    padding-bottom: 0.15rem;
+  }
+
+  section {
+    margin-bottom: 0.75rem;
+  }
+
+  input,
+  select {
+    border: 1px solid $line;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Header ----------------------------------------------------------------- */
+  .sheet-header {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+
+    .profile-img,
+    .item-img {
+      flex: 0 0 64px;
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border: 1px solid $line;
+      border-radius: 4px;
+    }
+
+    .header-fields {
+      flex: 1;
+    }
+
+    .charname,
+    .item-name-input {
+      width: 100%;
+      font-size: 1.4rem;
+      font-weight: 700;
+      border: none;
+      border-bottom: 1px solid $line;
+      background: transparent;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-top: 0.35rem;
+    }
+  }
+
+  .type-badge {
+    display: inline-block;
+    padding: 0.05rem 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #fff;
+    background: $accent;
+    border-radius: 999px;
+  }
+
+  /* Attributes ------------------------------------------------------------- */
+  .attribute-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .attribute {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.4rem;
+    border: 1px solid $line;
+    border-radius: 4px;
+
+    .attr-name {
+      font-weight: 600;
+    }
+    .attr-base {
+      width: 3ch;
+      text-align: center;
+    }
+    .attr-value {
+      min-width: 2ch;
+      text-align: center;
+      font-weight: 700;
+      color: $accent;
+    }
+    .roll-attr {
+      flex: 0 0 auto;
+      width: 1.8rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+  }
+
+  .derived {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+    color: $muted;
+
+    .inline-num {
+      width: 3ch;
+      text-align: center;
+    }
+  }
+
+  /* Condition monitor ------------------------------------------------------ */
+  .condition .track {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+
+    label {
+      flex: 0 0 9rem;
+      font-weight: 600;
+    }
+    input {
+      width: 4ch;
+      text-align: center;
+    }
+    .sep {
+      color: $muted;
+    }
+  }
+
+  /* Items ------------------------------------------------------------------ */
+  .items-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+
+    .item-create-controls button {
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+  }
+
+  .item-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem;
+      border-bottom: 1px solid $line;
+
+      &.empty {
+        color: $muted;
+        font-style: italic;
+        justify-content: center;
+      }
+
+      .item-img {
+        width: 24px;
+        height: 24px;
+        object-fit: cover;
+        border-radius: 3px;
+      }
+      .item-name {
+        flex: 1;
+        font-weight: 600;
+      }
+      .item-type {
+        color: $muted;
+        font-size: 0.8rem;
+      }
+      .item-controls button {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+      }
+    }
+  }
+
+  /* Item sheet properties -------------------------------------------------- */
+  .item-properties {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.8rem;
+      font-weight: 600;
+      gap: 0.15rem;
+    }
+  }
+
+  prose-mirror {
+    display: block;
+    min-height: 6rem;
+    border: 1px solid $line;
+    border-radius: 4px;
+    padding: 0.25rem;
+  }
+}

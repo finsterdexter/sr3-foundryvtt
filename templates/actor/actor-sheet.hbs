@@ -1,0 +1,96 @@
+<header class="sheet-header">
+  <img class="profile-img" src="{{actor.img}}" data-edit="img" alt="{{actor.name}}" />
+  <div class="header-fields">
+    <input type="text" class="charname" name="name" value="{{actor.name}}" placeholder="Name" />
+    <div class="header-meta">
+      <span class="type-badge">{{localize (concat "TYPES.Actor." actor.type)}}</span>
+      {{#if (eq actor.type "character")}}
+        <label class="inline">{{localize "SR3.Details.metatype"}}
+          <input type="text" name="system.metatype" value="{{system.metatype}}" />
+        </label>
+      {{/if}}
+      {{#if (eq actor.type "spirit")}}
+        <label class="inline">{{localize "SR3.Item.force"}}
+          <input type="number" name="system.force" value="{{system.force}}" />
+        </label>
+      {{/if}}
+    </div>
+  </div>
+</header>
+
+<section class="attributes">
+  <h2>{{localize "SR3.Tab.main"}}</h2>
+  <div class="attribute-grid">
+    {{#each config.attributes as |label key|}}
+      <div class="attribute" data-attribute="{{key}}">
+        <label class="attr-name">{{localize label}}</label>
+        <input type="number" class="attr-base" name="system.attributes.{{key}}.base"
+          value="{{lookup (lookup ../system.attributes key) 'base'}}" />
+        <span class="attr-value" title="Effective value">{{lookup (lookup ../system.attributes key) 'value'}}</span>
+        <button type="button" class="roll-attr" data-action="rollAttribute" data-attribute="{{key}}"
+          data-tooltip="{{localize "SR3.Action.rollAttribute"}}">
+          <i class="fa-solid fa-dice-d6"></i>
+        </button>
+      </div>
+    {{/each}}
+  </div>
+  <div class="derived">
+    <span class="derived-stat">{{localize "SR3.Derived.reaction"}}: <strong>{{system.reaction}}</strong></span>
+    <span class="derived-stat">{{localize "SR3.Derived.initiative"}}:
+      <input type="number" class="inline-num" name="system.initiative.dice" value="{{system.initiative.dice}}" /> d6
+    </span>
+  </div>
+</section>
+
+<section class="condition">
+  <h2>{{localize "SR3.Condition.monitor"}}</h2>
+  <div class="track">
+    <label>{{localize "SR3.Condition.physical"}}</label>
+    <input type="number" name="system.condition.physical.value" value="{{system.condition.physical.value}}" />
+    <span class="sep">/</span>
+    <input type="number" name="system.condition.physical.max" value="{{system.condition.physical.max}}" />
+  </div>
+  <div class="track">
+    <label>{{localize "SR3.Condition.stun"}}</label>
+    <input type="number" name="system.condition.stun.value" value="{{system.condition.stun.value}}" />
+    <span class="sep">/</span>
+    <input type="number" name="system.condition.stun.max" value="{{system.condition.stun.max}}" />
+  </div>
+</section>
+
+<section class="items">
+  <header class="items-header">
+    <h2>{{localize "SR3.Tab.gear"}}</h2>
+    <div class="item-create-controls">
+      <button type="button" data-action="createItem" data-type="skill">+ {{localize "TYPES.Item.skill"}}</button>
+      <button type="button" data-action="createItem" data-type="weapon">+ {{localize "TYPES.Item.weapon"}}</button>
+      <button type="button" data-action="createItem" data-type="gear">+ {{localize "TYPES.Item.gear"}}</button>
+      <button type="button" data-action="createItem" data-type="spell">+ {{localize "TYPES.Item.spell"}}</button>
+    </div>
+  </header>
+  <ol class="item-list">
+    {{#each items as |item|}}
+      <li class="item" data-item-id="{{item.id}}">
+        <img class="item-img" src="{{item.img}}" alt="{{item.name}}" />
+        <span class="item-name">{{item.name}}</span>
+        <span class="item-type">{{localize (concat "TYPES.Item." item.type)}}</span>
+        <div class="item-controls">
+          <button type="button" data-action="editItem" data-tooltip="{{localize "SR3.Action.editItem"}}">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </button>
+          <button type="button" data-action="deleteItem" data-tooltip="{{localize "SR3.Action.deleteItem"}}">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </li>
+    {{else}}
+      <li class="item empty">{{localize "SR3.Notify.notImplemented"}}</li>
+    {{/each}}
+  </ol>
+</section>
+
+<section class="biography">
+  <h2>{{localize "SR3.Details.biography"}}</h2>
+  <prose-mirror name="system.details.biography" value="{{system.details.biography}}"
+    {{#unless editable}}disabled{{/unless}}>{{{enrichedBiography}}}</prose-mirror>
+</section>

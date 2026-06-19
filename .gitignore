@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+bun.lock
+bun.lockb
+
+# Build output (CSS is generated from scss/)
+styles/*.css.map
+
+# Compiled compendium packs (LevelDB) — author sources live in packs/_source/
+packs/**/*.ldb
+packs/**/LOG*
+packs/**/CURRENT
+packs/**/LOCK
+packs/**/MANIFEST*
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+
+# Foundry CLI config
+foundryconfig.json
