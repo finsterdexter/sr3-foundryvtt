@@ -1,4 +1,4 @@
-import { SR3 } from "../config.mjs";
+import { SR3 } from "../config";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -33,7 +33,7 @@ export class SR3ActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   };
 
   /** @override */
-  async _prepareContext(options) {
+  async _prepareContext(options: any): Promise<any> {
     const context = await super._prepareContext(options);
     context.actor = this.actor;
     context.system = this.actor.system;
@@ -56,35 +56,35 @@ export class SR3ActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   /* -------------------------------------------- */
 
   /** Roll a dice pool equal to the attribute's effective value (SR3 is a d6 pool system). */
-  static async _onRollAttribute(event, target) {
-    const key = target.dataset.attribute;
+  static async _onRollAttribute(this: SR3ActorSheet, _event: Event, target: HTMLElement): Promise<void> {
+    const key = target.dataset.attribute as string;
     const pool = this.actor.system.attributes?.[key]?.value ?? 0;
     const roll = await new Roll(`${Math.max(pool, 1)}d6`).evaluate();
-    const label = game.i18n.localize(SR3.attributes[key] ?? key);
+    const label = game.i18n.localize((SR3.attributes as Record<string, string>)[key] ?? key);
     await roll.toMessage({
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
       flavor: game.i18n.format("SR3.Chat.testFlavor", { name: this.actor.name, label })
     });
   }
 
-  static async _onItemCreate(event, target) {
+  static async _onItemCreate(this: SR3ActorSheet, _event: Event, target: HTMLElement): Promise<void> {
     const type = target.dataset.type ?? "gear";
     const name = game.i18n.format("DOCUMENT.New", { type: game.i18n.localize(`TYPES.Item.${type}`) });
     const [item] = await this.actor.createEmbeddedDocuments("Item", [{ name, type }]);
     item?.sheet.render(true);
   }
 
-  static async _onItemEdit(event, target) {
+  static async _onItemEdit(this: SR3ActorSheet, _event: Event, target: HTMLElement): Promise<void> {
     this._getItem(target)?.sheet.render(true);
   }
 
-  static async _onItemDelete(event, target) {
+  static async _onItemDelete(this: SR3ActorSheet, _event: Event, target: HTMLElement): Promise<void> {
     await this._getItem(target)?.delete();
   }
 
   /** Resolve the embedded Item from the nearest `[data-item-id]` ancestor. */
-  _getItem(target) {
-    const li = target.closest("[data-item-id]");
+  _getItem(target: HTMLElement): any {
+    const li = target.closest<HTMLElement>("[data-item-id]");
     return this.actor.items.get(li?.dataset.itemId);
   }
 }

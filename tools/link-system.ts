@@ -1,7 +1,8 @@
 #!/usr/bin/env bun
 /**
- * Symlinks this repository into your Foundry user-data `Data/systems/sr3` folder
- * so edits are picked up live (Foundry hot-reloads .hbs/.json/.css; JS needs F5).
+ * Symlinks the built `dist/` directory into your Foundry user-data
+ * `Data/systems/sr3` folder. Run `bun run build` first (and `bun run watch:js`
+ * + `bun run watch:css` while developing); Foundry hot-reloads .hbs/.json/.css.
  *
  * Configure the Foundry data path one of two ways:
  *   1. Env var:   FOUNDRY_DATA=/path/to/FoundryUserData bun run link
@@ -29,7 +30,12 @@ Set the FOUNDRY_DATA environment variable, or create ${CONFIG_FILE}:
   process.exit(1);
 }
 
-const source = resolve(".");
+const source = resolve("dist");
+if (!existsSync(source)) {
+  console.error("dist/ not found — run `bun run build` first, then `bun run link`.");
+  process.exit(1);
+}
+
 const systemsDir = join(dataPath, "Data", "systems");
 const linkPath = join(systemsDir, "sr3");
 

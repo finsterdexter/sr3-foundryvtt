@@ -5,16 +5,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bunx sass scss/sr3.scss styles/sr3.css --no-source-map --style=expanded",
-    "watch": "bunx sass --watch scss/sr3.scss:styles/sr3.css",
-    "format": "bunx prettier --write .",
-    "lint": "bunx eslint .",
-    "link": "bun run tools/link-system.mjs"
+    "build": "bun run build:css && vite build",
+    "build:css": "sass scss/sr3.scss styles/sr3.css --no-source-map --style=expanded",
+    "watch:js": "vite build --watch",
+    "watch:css": "sass --watch scss/sr3.scss:styles/sr3.css",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "link": "bun run tools/link-system.ts"
   },
   "devDependencies": {
-    "eslint": "^9.18.0",
+    "@types/node": "^22.0.0",
     "prettier": "^3.4.2",
-    "sass": "^1.83.0"
+    "sass": "^1.83.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vite-plugin-static-copy": "^2.2.0"
   },
   "keywords": ["foundryvtt", "foundry-vtt", "game-system", "shadowrun"],
   "author": "gwalker <gwalker@coinlion.com>",

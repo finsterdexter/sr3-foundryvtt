@@ -3,7 +3,8 @@ node_modules/
 bun.lock
 bun.lockb
 
-# Build output (CSS is generated from scss/)
+# Build output
+dist/
 styles/*.css.map
 
 # Compiled compendium packs (LevelDB) — author sources live in packs/_source/

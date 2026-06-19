@@ -11,32 +11,36 @@ Early scaffold. It loads in Foundry, creates Character / NPC / Spirit actors and
 ## Quick start
 
 ```sh
-bun install                 # dev dependencies (sass, eslint, prettier)
-bun run build               # compile scss/sr3.scss -> styles/sr3.css
+bun install                 # typescript, vite, vite-plugin-static-copy, sass, prettier
+bun run build               # bundle src/sr3.ts + compile CSS + copy assets -> dist/
 
-# Point the linker at your Foundry user-data folder, then symlink the system in:
+# Point the linker at your Foundry user-data folder, then symlink dist/ in:
 echo '{ "dataPath": "/path/to/FoundryUserData" }' > foundryconfig.json
-bun run link                # creates <dataPath>/Data/systems/sr3 -> this repo
+bun run link                # creates <dataPath>/Data/systems/sr3 -> ./dist
 
-bun run watch               # rebuild CSS on change while you develop
+bun run watch:js            # rebuild dist/ on TS change ) run both while
+bun run watch:css           # rebuild CSS on change       ) developing
 ```
 
-Launch Foundry, create a world using the **Shadowrun 3rd Edition** system, and it appears. Foundry hot-reloads `.hbs`, `.json`, and `.css` on save; reload the browser (F5) after `.mjs` changes.
+Launch Foundry, create a world using the **Shadowrun 3rd Edition** system, and it appears. Foundry hot-reloads `.hbs`, `.json`, and `.css`; reload the browser (F5) to pick up rebuilt TypeScript.
 
 ## Layout
 
 | Path | What |
 | --- | --- |
 | `system.json` | Manifest: id, compatibility, document subtypes, token bars |
-| `sr3.mjs` | ES module entry point; registers everything in `init` |
-| `module/config.mjs` | `CONFIG.SR3` constants and i18n key maps |
-| `module/data-models/` | `TypeDataModel` schemas (the source of truth for data) |
-| `module/documents/` | Custom `Actor` / `Item` classes (behavior, roll data) |
-| `module/sheets/` | `ApplicationV2` sheets |
-| `module/helpers/` | Handlebars helpers, shared utilities |
+| `tsconfig.json` / `vite.config.ts` | TypeScript config + Vite bundle/copy to `dist/` |
+| `src/sr3.ts` | Entry point; registers everything in `init` |
+| `src/config.ts` | `CONFIG.SR3` constants and i18n key maps |
+| `src/data-models/` | `TypeDataModel` schemas (the source of truth for data) |
+| `src/documents/` | Custom `Actor` / `Item` classes (behavior, roll data) |
+| `src/sheets/` | `ApplicationV2` sheets |
+| `src/helpers/` | Handlebars helpers, shared utilities |
+| `src/types/` | Ambient Foundry type shims |
 | `templates/` | Handlebars templates |
 | `scss/` → `styles/` | SCSS source compiled to the CSS named in `system.json` |
 | `lang/en.json` | Localization strings |
 | `packs/` | Compendium content (compiled from `packs/_source/`) |
+| `dist/` | Build output (git-ignored): the runnable system you link into Foundry |
 
 See **[AGENTS.md](./AGENTS.md)** for the full architecture, conventions, and how each Foundry subsystem fits together.

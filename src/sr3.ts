@@ -1,8 +1,9 @@
 /**
  * Shadowrun 3rd Edition — Foundry VTT system entry point.
  *
- * Registered in system.json under `esmodules`. Foundry loads this module once
- * during boot; everything else is wired up from the lifecycle hooks below.
+ * Registered in system.json under `esmodules` (built to dist/sr3.mjs by Vite).
+ * Foundry loads this module once during boot; everything else is wired up from
+ * the lifecycle hooks below.
  *
  * Hook order (relevant subset):
  *   init      -> register config, document classes, data models, sheets
@@ -10,13 +11,13 @@
  *   setup     -> after init, before the canvas/world is ready
  *   ready     -> world fully loaded; safe to touch documents
  */
-import { SR3 } from "./module/config.mjs";
-import { actorDataModels, itemDataModels } from "./module/data-models/index.mjs";
-import { SR3Actor } from "./module/documents/actor.mjs";
-import { SR3Item } from "./module/documents/item.mjs";
-import { SR3ActorSheet } from "./module/sheets/actor-sheet.mjs";
-import { SR3ItemSheet } from "./module/sheets/item-sheet.mjs";
-import { registerHandlebarsHelpers } from "./module/helpers/handlebars.mjs";
+import { SR3 } from "./config";
+import { actorDataModels, itemDataModels } from "./data-models";
+import { SR3Actor } from "./documents/actor";
+import { SR3Item } from "./documents/item";
+import { SR3ActorSheet } from "./sheets/actor-sheet";
+import { SR3ItemSheet } from "./sheets/item-sheet";
+import { registerHandlebarsHelpers } from "./helpers/handlebars";
 
 Hooks.once("init", () => {
   console.log("SR3 | Initializing the Shadowrun 3rd Edition system");

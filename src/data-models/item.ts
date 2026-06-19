@@ -1,10 +1,10 @@
-import { SR3 } from "../config.mjs";
+import { SR3 } from "../config";
 
 const fields = foundry.data.fields;
 
 /** Fields shared by every Item subtype. */
 export class SR3ItemBase extends foundry.abstract.TypeDataModel {
-  static defineSchema() {
+  static defineSchema(): Record<string, any> {
     return {
       description: new fields.HTMLField({ required: false, blank: true }),
       source: new fields.StringField({ required: false, blank: true })
@@ -14,7 +14,7 @@ export class SR3ItemBase extends foundry.abstract.TypeDataModel {
 
 /** An active, knowledge, or language skill with a numeric rating. */
 export class SR3Skill extends SR3ItemBase {
-  static defineSchema() {
+  static defineSchema(): Record<string, any> {
     const schema = super.defineSchema();
     schema.rating = new fields.NumberField({ required: true, integer: true, min: 0, initial: 1 });
     schema.linkedAttribute = new fields.StringField({
@@ -36,7 +36,7 @@ export class SR3Skill extends SR3ItemBase {
 
 /** A weapon with an SR3 damage code (e.g. "6M") and optional ammo track. */
 export class SR3Weapon extends SR3ItemBase {
-  static defineSchema() {
+  static defineSchema(): Record<string, any> {
     const schema = super.defineSchema();
     schema.damage = new fields.StringField({ required: true, blank: false, initial: "6M" });
     schema.skill = new fields.StringField({ required: false, blank: true });
@@ -52,7 +52,7 @@ export class SR3Weapon extends SR3ItemBase {
 
 /** Generic gear/equipment with quantity, rating, weight, and cost. */
 export class SR3Gear extends SR3ItemBase {
-  static defineSchema() {
+  static defineSchema(): Record<string, any> {
     const schema = super.defineSchema();
     schema.quantity = new fields.NumberField({ required: true, integer: true, min: 0, initial: 1 });
     schema.rating = new fields.NumberField({ required: false, integer: true, min: 0, initial: 0 });
@@ -64,7 +64,7 @@ export class SR3Gear extends SR3ItemBase {
 
 /** A spell with category, type (Mana/Physical), Force, and drain code. */
 export class SR3Spell extends SR3ItemBase {
-  static defineSchema() {
+  static defineSchema(): Record<string, any> {
     const schema = super.defineSchema();
     schema.category = new fields.StringField({
       required: true,

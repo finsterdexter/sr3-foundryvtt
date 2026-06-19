@@ -1,5 +1,5 @@
-import { SR3Character, SR3NPC, SR3Spirit } from "./actor.mjs";
-import { SR3Skill, SR3Weapon, SR3Gear, SR3Spell } from "./item.mjs";
+import { SR3Character, SR3NPC, SR3Spirit } from "./actor";
+import { SR3Skill, SR3Weapon, SR3Gear, SR3Spell } from "./item";
 
 /** Maps Actor subtype id -> TypeDataModel. Assigned to `CONFIG.Actor.dataModels`. */
 export const actorDataModels = {
@@ -16,5 +16,5 @@ export const itemDataModels = {
   spell: SR3Spell
 };
 
-export * from "./actor.mjs";
-export * from "./item.mjs";
+export * from "./actor";
+export * from "./item";

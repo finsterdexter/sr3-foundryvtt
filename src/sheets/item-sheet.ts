@@ -1,4 +1,4 @@
-import { SR3 } from "../config.mjs";
+import { SR3 } from "../config";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -17,7 +17,7 @@ export class SR3ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   };
 
   /** @override */
-  async _prepareContext(options) {
+  async _prepareContext(options: any): Promise<any> {
     const context = await super._prepareContext(options);
     context.item = this.item;
     context.system = this.item.system;
